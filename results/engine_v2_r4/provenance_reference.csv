@@ -1,0 +1,14 @@
+condition,target,acceptable,grade,source
+stroke,T1,G1,P,"NICE NG127 1.2.1, 1.2.3 (refer immediately to exclude posterior circulation stroke)"
+haemorrhage,T1,G1,P,NICE NG127 1.2.1 (refer immediately)
+cv_unstable,T1,G1,P,ESI v5 Decision Points A/B
+tia_recent,T2,G2,P,"NICE NG128 1.1.5 (refer immediately, seen within 24 h)"
+ssnhl,T1,G1 G2,P,NICE NG127 1.2.1 (new deafness with sudden dizziness: immediately); NG98 1.1.2 (24 h)
+cv_stable,T2,G2 G3,A,Assumption
+tia_late,T2,G2 G3,P,"NICE NG128 1.1.5 (24 h, no time limit); UK guideline 7 d if >1 week (secondary)"
+neuritis,T3,G2 G3,A,Assumption on timing; GRACE-3 rec 14
+bppv,T4,G4 G5,P,AAO-HNSF BPPV 2017 KAS 7a (reassess within 1 month)
+meniere,T4,G3 G4,A,Assumption
+migraine,T4,G3 G4,A,Assumption
+pppd,T4,G4 G5,A,Assumption
+benign,T5,G4 G5,P,NICE NG127 1.2.5 (serious cause unlikely); G5 is the authors' mapping

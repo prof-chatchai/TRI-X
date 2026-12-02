@@ -33,6 +33,7 @@ class Policy:
     tia_late_tier: int = 2          # NG128 (no time limit); round 2 / UK guideline: 3
     r17_mode: str = "transient"     # round 2: "vasc1"; round 1: "off"
     nice_strict: bool = True        # NG127 1.2.1 / 1.2.4 and NG98 1.1.2 amendments (R08, R11, R18-R21)
+    r4_scope: bool = True           # round 4: R19-R20 only for sudden onset, BPPV excluded; False = round 3
 
     def steps(self, u):
         if self.max_steps >= STRICT:

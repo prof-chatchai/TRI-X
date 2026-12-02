@@ -188,7 +188,8 @@ def test_earlier_rounds_are_archived_intact():
     import json
     import zipfile
     d = SRC.parents[1] / "docs/engine_v2"
-    for z, fz in (("round1_frozen.zip", "FREEZE.json"), ("round2_frozen.zip", "FREEZE_R2.json")):
+    for z, fz in (("round1_frozen.zip", "FREEZE.json"), ("round2_frozen.zip", "FREEZE_R2.json"),
+                  ("round3_frozen.zip", "FREEZE_R3.json")):
         with zipfile.ZipFile(d / z) as a:
             h = json.loads(a.read("docs/engine_v2/" + fz))
             for f, v in h.items():
@@ -200,3 +201,11 @@ def test_hints_composite_within_meta_analysis_ci():
     pos = (x["hit_normal"] + x["nyst_central"] + x["skew"]) > 0
     cen, per = np.isin(c, ["stroke", "haemorrhage"]), np.isin(c, ["neuritis", "ssnhl"])
     assert .791 <= pos[cen].mean() <= .979 and .696 <= 1 - pos[per].mean() <= .917
+
+
+def test_round4_scope_of_ng127_121():
+    assert t(nyst_central=1)["tier"] == "G1"                                   # episodic, sudden
+    assert t(course=2, nyst_central=1)["base"] == "G4"                         # chronic: not sudden onset
+    assert t(course=1, positional=1, dix_hallpike=1, gait_severe=1)["base"] == "G4"   # BPPV accounts for it
+    r3 = Policy(r4_scope=False)
+    assert decide(_cols(course=2, nyst_central=1), r3)["base"][0] == 1

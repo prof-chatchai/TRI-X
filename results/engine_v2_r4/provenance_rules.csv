@@ -1,0 +1,22 @@
+id,tier,grade,source,fields
+R01,G1,P,"ESI v5, Decision Point A (immediate lifesaving intervention)",lifesaving
+R02,G1,P,"ESI v5, Decision Point B (high-risk presentation); mapping of ESI 1-2 to G1 is the authors'",altered
+R03,G2,P,"ESI v5, Decision Point D, adult HR>100, RR>20, SpO2<92% ('consider' ESI 2)",hr rr spo2
+R04,G1,A,Assumption: SBP<90 treated as haemodynamic instability,sbp
+R05,G1,P,NICE NG127 1.2.1 (sudden dizziness with focal neurological deficit: refer immediately),focal
+R06,G1,P,"NICE NG127 1.2.3 and GRACE-3 rec 2, 7 (central HINTS in AVS: refer immediately for imaging)",course nystagmus hints_trained hit_normal nyst_central skew
+R07,G1,O,GRACE-3 rec 4 (gait severity in AVS without nystagmus),course nystagmus gait_severe
+R08,G1,P,"NICE NG127 1.2.4 (AVS, no HINTS-trained clinician: refer immediately)",course hints_trained
+R09,G2,P,"NICE NG128 1.1.5 (suspected TIA: refer immediately, seen within 24 h); 1.1.6 (no risk scores)",course transient_neuro days_since
+R10,G2,A,Authors' reading of NG128 1.1.5 (24 h from onset; G2) vs UK stroke guideline >1 week: 7 d (G3),course transient_neuro days_since
+R11,G2,P,"NICE NG98 1.1.2 (sudden hearing loss within 30 days: refer immediately, seen within 24 h)",sudden_hl days_since
+R12,G2,A,Assumption: syncope or chest pain needs same-day review,syncope
+R13,G3,A,Timing assumed; NG127 1.2.3 (negative HINTS: stroke very unlikely); GRACE-3 rec 14 (steroids <3 d),course nystagmus hints_trained hit_normal nyst_central skew
+R14,G4,P,"AAO-HNSF BPPV 2017 KAS 7a (reassess within 1 month); NG127 1.2.6; GRACE-3 rec 11, 15",course positional dix_hallpike
+R15,G4,A,Timing assumed; NG127 1.2.7 names vestibular migraine but gives no referral time,course positional migraine_hx fluct_hearing
+R16,G4,A,Assumption on timing (chronic dizziness),course
+R17,G5,P,NICE NG127 1.2.5 (no imbalance or focal deficit: serious cause unlikely); G5 is the authors' mapping,resolved gait_severe focal course transient_neuro
+R18,G1,P,NICE NG127 1.2.1 (new-onset deafness with sudden-onset dizziness: refer immediately),course sudden_hl
+R19,G1,P,"NICE NG127 1.2.1 (vertical nystagmus with sudden-onset dizziness, BPPV excluded; outside AVS)",course positional dix_hallpike nyst_central
+R20,G1,A,"Authors' reading of NG127 1.2.1 ('new-onset unsteadiness' taken as severe; sudden onset, BPPV excluded)",course positional dix_hallpike gait_severe
+R21,G3,P,"NICE NG98 1.1.2 (sudden hearing loss more than 30 days ago: refer urgently, 2 weeks)",sudden_hl days_since

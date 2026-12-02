@@ -92,6 +92,20 @@ def _r17_fields(q):
     return base + {"transient": ("transient_neuro",), "vasc1": _TV, "off": ()}[q.r17_mode]
 
 
+_SUD = ("course", "positional", "dix_hallpike")
+
+
+def sudden_not_bppv(x, p, q):
+    """Round 4: NG127 1.2.1 applies to sudden-onset dizziness not accounted for by BPPV.
+
+    Sudden onset = episodic (not chronic, not AVS, which has its own rules); BPPV = triggered
+    episodes with a positive Dix-Hallpike test.
+    """
+    if not q.r4_scope:
+        return NOT(p["AVS"])
+    return AND(NOT(p["AVS"]), NOT(p["CHRONIC"]), NOT(AND(p["tEVS"], b(x["dix_hallpike"]))))
+
+
 def _on(q, tier):
     return tier if q.nice_strict else OFF
 
@@ -126,7 +140,7 @@ RULES = (
          "NICE NG128 1.1.5 (suspected TIA: refer immediately, seen within 24 h); 1.1.6 (no risk scores)", "P",
          lambda x, p, q: AND(suspected_tia(x, p, q), cmp(x["days_since"], "<=", 7)), dyn=_tia_fields),
     Rule("R10", lambda q: q.tia_late_tier, _TV + ("days_since",),
-         "NICE NG128 1.1.5 has no time limit (G2); UK stroke guideline >1 week: 7 d (secondary, G3)", "P",
+         "Authors' reading of NG128 1.1.5 (24 h from onset; G2) vs UK stroke guideline >1 week: 7 d (G3)", "A",
          lambda x, p, q: AND(suspected_tia(x, p, q), cmp(x["days_since"], ">", 7)), dyn=_tia_fields),
     Rule("R11", lambda q: q.hearing_tier, ("sudden_hl", "days_since"),
          "NICE NG98 1.1.2 (sudden hearing loss within 30 days: refer immediately, seen within 24 h)", "P",
@@ -152,12 +166,12 @@ RULES = (
     Rule("R18", lambda q: _on(q, 1), ("course", "sudden_hl"),
          "NICE NG127 1.2.1 (new-onset deafness with sudden-onset dizziness: refer immediately)", "P",
          lambda x, p, q: AND(p["AVS"], b(x["sudden_hl"]))),
-    Rule("R19", lambda q: _on(q, 1), ("course", "nyst_central"),
-         "NICE NG127 1.2.1 (vertical nystagmus with sudden dizziness, outside AVS)", "P",
-         lambda x, p, q: AND(NOT(p["AVS"]), b(x["nyst_central"]))),
-    Rule("R20", lambda q: _on(q, 1), ("course", "gait_severe"),
-         "NICE NG127 1.2.1 (new-onset unsteadiness, read as severe; outside AVS)", "P",
-         lambda x, p, q: AND(NOT(p["AVS"]), b(x["gait_severe"]))),
+    Rule("R19", lambda q: _on(q, 1), _SUD + ("nyst_central",),
+         "NICE NG127 1.2.1 (vertical nystagmus with sudden-onset dizziness, BPPV excluded; outside AVS)", "P",
+         lambda x, p, q: AND(sudden_not_bppv(x, p, q), b(x["nyst_central"]))),
+    Rule("R20", lambda q: _on(q, 1), _SUD + ("gait_severe",),
+         "Authors' reading of NG127 1.2.1 ('new-onset unsteadiness' taken as severe; sudden onset, BPPV excluded)", "A",
+         lambda x, p, q: AND(sudden_not_bppv(x, p, q), b(x["gait_severe"]))),
     Rule("R21", lambda q: _on(q, 3), ("sudden_hl", "days_since"),
          "NICE NG98 1.1.2 (sudden hearing loss more than 30 days ago: refer urgently, 2 weeks)", "P",
          lambda x, p, q: AND(b(x["sudden_hl"]), cmp(x["days_since"], ">", 30))),
