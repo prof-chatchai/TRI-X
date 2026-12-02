@@ -69,3 +69,5 @@ Thumbs.db
 *.swp
 temp/
 tmp/
+vignettes/vignettes_v1_sealed.json
+vignettes/vignette_results.csv
