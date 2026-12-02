@@ -1,0 +1,14 @@
+condition,target,acceptable,grade,source
+stroke,T1,G1,S,"NICE NG127/NG128: suspected acute stroke, refer immediately"
+haemorrhage,T1,G1,S,"NICE NG128: suspected acute stroke, refer immediately"
+cv_unstable,T1,G1,P,ESI v5 Decision Points A/B
+tia_recent,T2,G2,S,NICE NG128: specialist assessment within 24 h
+ssnhl,T2,G2,S,NICE NG98 rec 1.1.2: 24 h
+cv_stable,T2,G2 G3,A,Assumption
+tia_late,T3,G2 G3,S,UK stroke guideline: within 7 d if >1 week; NG128 is stricter
+neuritis,T3,G2 G3,A,Assumption on timing; GRACE-3 rec 14
+bppv,T4,G4 G5,S,AAO-HNSF BPPV 2017: reassess within 1 month
+meniere,T4,G3 G4,A,Assumption
+migraine,T4,G3 G4,A,Assumption
+pppd,T4,G4 G5,A,Assumption
+benign,T5,G4 G5,S,"NICE NG127: no imbalance/focal deficit, serious cause unlikely"

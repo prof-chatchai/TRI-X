@@ -1,0 +1,12 @@
+{
+ "docs/engine_v2/PROTOCOL.md": "27fa40769cb4c685e3f7ecd74e96c42668db5c7c87da6d868b3f447ba902bc9b",
+ "scripts/evaluate_v2.py": "98bb55a7123286d82c151bc62f957e64624eec30de2dafdb350014896c47f2a8",
+ "src/trix/engine/__init__.py": "79c08cc03ec3d971f4326b42089bef9534f54041670f8cb3e20203522fb15629",
+ "src/trix/engine/logic.py": "7f52f9c42bd41fbca8af46b8ee9d169714022cdc2b299e086c2efa5b12b40f25",
+ "src/trix/engine/router.py": "788f1ce441ed97ccf4d958f5d24534c26bed573682b7f800a4e9736fbbd1e6ea",
+ "src/trix/engine/rules.py": "71746d40f14ceb5bb185b13a18997b16dc425b5437c04dda54dc50587c21a560",
+ "src/trix/evaluation/__init__.py": "200118b921e67d90b84437290b162cfd66d6708541c59c30386b729b5df305d9",
+ "src/trix/evaluation/cohort.py": "7f9c350b679a3fca0e671b8ed0e78f57c979e3b3dbd3af313294e0d1cd8e2cae",
+ "src/trix/evaluation/metrics.py": "c15e294bff4f8a284b018ecac1d695768a4c3510bdccaabfd7cf329ebbf734ec",
+ "src/trix/evaluation/reference.py": "74186c24470f0f07c273921ce23c0143c4fb000cc04389f5a90166bfc76bca68"
+}

@@ -1,0 +1,18 @@
+id,tier,grade,source,fields
+R01,G1,P,"ESI v5, Decision Point A (immediate lifesaving intervention)",lifesaving
+R02,G1,P,"ESI v5, Decision Point B (high-risk presentation); mapping of ESI 1-2 to G1 is the authors'",altered
+R03,G2,P,"ESI v5, Decision Point D, adult HR>100, RR>20, SpO2<92%",hr rr spo2
+R04,G1,A,Assumption: SBP<90 treated as haemodynamic instability,sbp
+R05,G1,S,NICE NG127 (sudden dizziness with focal deficit: refer immediately),focal
+R06,G1,O,GRACE-3 rec 2 and 7 (HINTS in AVS with nystagmus; MRI if central),course nystagmus hints_trained hit_normal nyst_central skew
+R07,G1,O,GRACE-3 rec 4 (gait severity in AVS without nystagmus),course nystagmus gait_severe
+R08,G1,S,NICE NG127 rationale (refer immediately if no HINTS-trained clinician),course nystagmus hints_trained
+R09,G2,S,NICE NG128 (suspected TIA: 24 h); the risk proxy is an assumption,course positional vasc_risk migraine_hx fluct_hearing days_since transient_neuro
+R10,G3,S,UK National Clinical Guideline for Stroke (TIA >1 week ago: within 7 days),course positional vasc_risk migraine_hx fluct_hearing days_since transient_neuro
+R11,G2,S,NICE NG98 rec 1.1.2 (sudden hearing loss: 24 h),sudden_hl
+R12,G2,A,Assumption: syncope or chest pain needs same-day review,syncope
+R13,G3,A,Assumption on timing; GRACE-3 rec 14 (steroid decision within 3 days),course nystagmus hints_trained hit_normal nyst_central skew
+R14,G4,S,AAO-HNSF BPPV 2017 (reassess within 1 month); GRACE-3 rec 11 and 15,course positional dix_hallpike
+R15,G4,A,Assumption on timing (migraine / Meniere pattern),course positional migraine_hx fluct_hearing
+R16,G4,A,Assumption on timing (chronic dizziness),course
+R17,G5,S,NICE NG127 (no imbalance or focal deficit: serious cause unlikely); G5 is the authors' mapping,resolved gait_severe focal course positional vasc_risk migraine_hx fluct_hearing days_since transient_neuro

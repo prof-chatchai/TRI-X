@@ -1,0 +1,2 @@
+group,over_rate,over_rate_lo,over_rate_hi,guideline_directed,guideline_directed_lo,guideline_directed_hi,uncertainty_escalated,uncertainty_escalated_lo,uncertainty_escalated_hi,other_rule_fired,other_rule_fired_lo,other_rule_fired_hi
+T3-T5,0.46425,0.45221,0.47540,0.09973,0.08670,0.11497,0.31180,0.29055,0.32697,0.58847,0.57321,0.60876

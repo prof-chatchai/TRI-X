@@ -1,0 +1,42 @@
+# TRI-X engine v2
+
+Three-valued guideline rules, an uncertainty vector u = (u_info, u_diag, u_policy), and an
+ask-first control that uses u to request the missing finding that can still change the
+disposition. This replaces the legacy `trix.triage` / `trix.titrate` modules for the manuscript
+evaluation; the legacy code and `results/framework/` are kept unchanged for the earlier submission.
+
+| Path | Content |
+|---|---|
+| `src/trix/engine/` | `logic.py` (strong Kleene logic), `rules.py` (21 rules with source and grade), `router.py` (base / worst tier, u, policy family), `ask.py` (ask-first control) |
+| `src/trix/evaluation/` | `cohort.py` (latent-condition synthetic cohort, parameters with provenance), `reference.py` (guideline-derived acceptable tiers), `metrics.py` (tier-specific under/over-triage). Imports nothing from `engine` (tested). |
+| `tests/test_engine_v2.py` | rule paths, invariants, separation, archive integrity |
+| `scripts/evaluate_v2_round3.py` | current protocol (`PROTOCOL_R3.md`, hashes `FREEZE_R3.json`) -> `results/engine_v2_r3/` |
+
+## Development rounds
+Each round was frozen (SHA-256 of code + protocol) before it was run, on new seeds.
+
+| Round | Protocol | Results | Change |
+|---|---|---|---|
+| 1 | `PROTOCOL.md` | `RESULTS_20261201.md`, `results/engine_v2/` | first engine; u shifts the tier |
+| 2 | `PROTOCOL_R2.md` | `RESULTS_R2_20261202.md`, `results/engine_v2_r2/` | R17 guard, transient symptoms, u asks first |
+| 3 | `PROTOCOL_R3.md` | `RESULTS_R3_20261202.md`, `results/engine_v2_r3/` | rules corrected against primary texts (`GUIDELINE_VERIFICATION_20261202.md`) |
+
+Rounds 2 and 3 were designed after seeing the previous round on the same generator family,
+so differences between rounds are not independent evidence.
+
+## Reproduce
+```bash
+pip install -r requirements.txt
+python -m pytest -q tests/test_engine_v2.py
+python scripts/evaluate_v2_round3.py      # about 15 min; stops if FREEZE_R3.json does not match
+```
+Earlier rounds are replayed from their archives over a clean checkout of this commit
+(verified byte-identical for rounds 1 and 2):
+```bash
+python -c "import zipfile; zipfile.ZipFile('docs/engine_v2/round1_frozen.zip').extractall('.')"
+python scripts/evaluate_v2.py             # round 1; use round2_frozen.zip + evaluate_v2_round2.py for round 2
+git checkout -- .                         # restore the current code afterwards
+```
+
+All data are synthetic. The reference standard is guideline concordance written by the authors,
+not an independent clinical judgement.
